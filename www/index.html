@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>মাঈনউদ্দিন সওদাগর বাড়ি জামে মসজিদ</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="app-header">
+  <img src="logo.jpg" alt="মসজিদের লোগো" class="logo">
+  <div>
+    <h1>মাঈনউদ্দিন সওদাগর বাড়ি জামে মসজিদ</h1>
+    <p class="place">ফরহাদ নগর</p>
+    <p class="slogan">কুরআন শিখুন, আমল করুন</p>
+  </div>
+</header>
+
+<main>
+  <section id="tab-home" class="tab active">
+    <div class="card location-card">
+      <div class="row between">
+        <div>
+          <div class="label">📍 অবস্থান</div>
+          <div id="loc-name" class="loc-name">Abu Dhabi, UAE</div>
+        </div>
+        <button class="btn" id="btn-location">দেশ/শহর বদলাও</button>
+      </div>
+      <div id="loc-picker" class="hidden">
+        <div class="row">
+          <input id="city-search" type="search" placeholder="যেকোনো দেশের শহর খুঁজুন (English নাম)">
+          <button class="btn" id="btn-search">খুঁজুন</button>
+        </div>
+        <button class="btn wide" id="btn-gps">📡 GPS দিয়ে আমার অবস্থান নিন</button>
+        <div id="search-results"></div>
+        <div class="label">জনপ্রিয় শহর</div>
+        <div id="preset-cities" class="chips"></div>
+        <label class="label" for="method-select">নামাজের সময়ের হিসাব পদ্ধতি</label>
+        <select id="method-select">
+          <option value="1">Karachi (বাংলাদেশ/ভারত/পাকিস্তান)</option>
+          <option value="3">Muslim World League</option>
+          <option value="2">ISNA (আমেরিকা)</option>
+          <option value="4">Makkah (সৌদি আরব)</option>
+          <option value="5">Egypt</option>
+          <option value="8">Gulf Region (UAE)</option>
+          <option value="12">UOIF (France)</option>
+          <option value="13">Turkey (Diyanet)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card hero">
+      <div id="hijri-date" class="hijri">হিজরি তারিখ লোড হচ্ছে…</div>
+      <div class="label light">পরবর্তী নামাজ</div>
+      <div id="next-prayer" class="next-prayer">—</div>
+      <div id="countdown" class="countdown">--:--:--</div>
+      <div class="row between sehri-iftar">
+        <div>🌙 সেহরি শেষ<br><strong id="sehri-time">—</strong></div>
+        <div>🌅 ইফতার<br><strong id="iftar-time">—</strong></div>
+        <div>🧭 কিবলা<br><strong id="qibla-deg">—</strong></div>
+      </div>
+    </div>
+
+    <div class="card center" id="qibla-card">
+      <h2>🧭 কেবলা কম্পাস</h2>
+      <div class="compass" aria-label="কেবলা কম্পাস"><div class="compass-n">N</div><div id="qibla-arrow">➤</div><div class="compass-center">🕋</div></div>
+      <div id="qibla-status" class="note">কম্পাস চালু করতে নিচের বাটনে চাপ দিন, তারপর ফোনটি সমান করে ধীরে ধীরে ঘোরান। তীরটি কেবলার দিকে দেখাবে।</div>
+      <button class="btn wide" id="btn-qibla">কম্পাস চালু করুন</button>
+      <p class="note">লোহা/চুম্বক থেকে দূরে থাকুন। কম্পাস না নড়লে ফোন 8-এর মতো করে ঘুরিয়ে ক্যালিব্রেট করুন। কেবলার কোণ: <strong id="qibla-deg2">—</strong></p>
+    </div>
+
+    <div class="card">
+      <h2>আজকের নামাজের সময়</h2>
+      <div id="prayer-list"></div>
+      <p class="note">নামাজ পড়া হলে পাশের বাক্সে টিক দিন। টিক নিজের ফোনেই সেভ থাকবে।</p>
+    </div>
+
+    <div class="card ramadan">
+      <h2>🌙 রমজান আসতে বাকি</h2>
+      <div id="ramadan-count" class="ramadan-count">—</div>
+      <p class="note" id="ramadan-note">আনুমানিক হিসাব — চাঁদ দেখার উপর নির্ভরশীল, তারিখ 1 দিন এদিক-ওদিক হতে পারে।</p>
+    </div>
+
+    <div class="card">
+      <h2>আজকের হাদিস</h2>
+      <div id="daily-hadith"></div>
+    </div>
+    <div class="card creator-card">
+      <img src="creator.jpg" alt="মনছুর আলম শামীম" class="creator-photo">
+      <div class="creator-label">App Creator</div>
+      <div class="creator-name">মনছুর আলম শামীম</div>
+      <div class="creator-place">মধ্যম ফরহাদ নগর</div>
+      <p class="note">মাঈনউদ্দিন সওদাগর বাড়ি জামে মসজিদ, ফরহাদ নগর — কুরআন শিখুন, আমল করুন</p>
+    </div>
+  </section>
+
+  <section id="tab-quran" class="tab">
+    <div class="card">
+      <h2>পবিত্র কুরআন</h2>
+      <p class="note">সব 114টি সূরা আরবি ও বাংলা অর্থসহ পড়া যাবে (ইন্টারনেট লাগবে, পড়া সূরা ফোনে সেভ হয়ে থাকবে)। <strong>বাংলা উচ্চারণ</strong> আছে সূরা আল-ফাতিহা, আয়াতুল কুরসি, সূরা আল-বাকারার শেষ 2 আয়াত এবং ছোট সূরাগুলোতে (আদ-দুহা থেকে আন-নাস)। পুরো কুরআনের নির্ভরযোগ্য বাংলা উচ্চারণের উৎস না পাওয়ায় বাকি সূরায় উচ্চারণ দেওয়া হয়নি — ভুল উচ্চারণ বানিয়ে দেওয়া হয়নি।</p>
+      <div class="chips">
+        <button class="chip" data-special="2:255">আয়াতুল কুরসি</button>
+        <button class="chip" data-special="2:285">বাকারার শেষ 2 আয়াত</button>
+        <button class="chip" id="btn-bookmark">🔖 আমার বুকমার্ক</button>
+      </div>
+      <input id="surah-search" type="search" placeholder="সূরা খুঁজুন (নাম বা নম্বর)">
+      <div id="surah-list"></div>
+    </div>
+    <div id="reader" class="card hidden">
+      <div class="row between">
+        <h2 id="reader-title"></h2>
+        <button class="btn" id="btn-close-reader">বন্ধ করুন</button>
+      </div>
+      <div class="row">
+        <span class="label">লেখার আকার</span>
+        <button class="btn small" id="font-minus">A-</button>
+        <button class="btn small" id="font-plus">A+</button>
+      </div>
+      <div class="audio-box">
+        <div class="label">🎧 কুরআন তিলাওয়াত — মিশারি রাশিদ আল-আফাসি (ইন্টারনেট লাগবে)</div>
+        <audio id="quran-audio" controls preload="none" style="width:100%"></audio>
+        <div class="row"><button class="btn small" id="btn-audio-play">▶ পুরো সূরা শুনুন</button><button class="btn small" id="btn-audio-stop">⏹ বন্ধ</button></div>
+        <p class="note" id="audio-status">পড়ার পাশাপাশি তিলাওয়াত শুনতে পারবেন। প্রতিটি আয়াতের পাশের 🔊 বাটনে চাপ দিলে সেই আয়াত শোনা যাবে।</p>
+      </div>
+      <div id="reader-body"></div>
+    </div>
+  </section>
+
+  <section id="tab-duas" class="tab">
+    <div class="card">
+      <h2>দোয়া ও দরুদ</h2>
+      <input id="dua-search" type="search" placeholder="দোয়া খুঁজুন">
+      <div id="dua-categories" class="chips"></div>
+      <div id="dua-list"></div>
+    </div>
+  </section>
+
+  <section id="tab-hadith" class="tab">
+    <div class="card">
+      <h2>হাদিস</h2>
+      <p class="note" id="hadith-count"></p>
+      <input id="hadith-search" type="search" placeholder="হাদিস খুঁজুন">
+      <div id="hadith-categories" class="chips"></div>
+      <div id="hadith-list"></div>
+    </div>
+  </section>
+
+  <section id="tab-tasbih" class="tab">
+    <div class="card center">
+      <h2>তাসবিহ</h2>
+      <div id="tasbih-presets" class="chips center-chips"></div>
+      <div id="tasbih-word" class="tasbih-word">সুবহানাল্লাহ</div>
+      <div id="tasbih-count" class="tasbih-count">0</div>
+      <div class="note">লক্ষ্য: <span id="tasbih-target-label">33</span></div>
+      <button id="tasbih-btn" class="tasbih-btn">গণনা করুন</button>
+      <div class="row center-row">
+        <button class="btn" data-target="33">33</button>
+        <button class="btn" data-target="100">100</button>
+        <button class="btn" id="tasbih-reset">আবার শুরু</button>
+      </div>
+      <p class="note">গণনা নিজের ফোনেই সেভ থাকবে।</p>
+    </div>
+  </section>
+
+  <section id="tab-names" class="tab">
+    <div class="card">
+      <h2>আল্লাহর 99 নাম</h2>
+      <input id="names-search" type="search" placeholder="নাম খুঁজুন">
+      <div id="names-list" class="names-grid"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button data-tab="home" class="active">🏠<span>হোম</span></button>
+  <button data-tab="quran">📖<span>কুরআন</span></button>
+  <button data-tab="duas">🤲<span>দোয়া</span></button>
+  <button data-tab="hadith">📜<span>হাদিস</span></button>
+  <button data-tab="tasbih">📿<span>তাসবিহ</span></button>
+  <button data-tab="names">✨<span>99 নাম</span></button>
+</nav>
+
+<script src="js/pronunciation-data.js"></script>
+<script src="js/duas-data.js"></script>
+<script src="js/hadith-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
