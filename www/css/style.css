@@ -1,0 +1,72 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;background:#f3f7f2;color:#17301f;padding-bottom:84px}
+.app-header{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#0b5d34,#0e7a45);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.logo{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #d9b64a;background:#fff}
+.app-header h1{font-size:18px;margin:0;line-height:1.35}
+.place{margin:2px 0 0;color:#ffe9a8;font-weight:600}
+.slogan{margin:2px 0 0;font-size:13px;opacity:.92}
+main{max-width:760px;margin:0 auto;padding:12px}
+.tab{display:none}.tab.active{display:block}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 6px rgba(20,60,35,.08)}
+.card h2{margin:0 0 10px;font-size:18px;color:#0b5d34}
+.hero{background:linear-gradient(135deg,#0b5d34,#128a4e);color:#fff;text-align:center}
+.hijri{color:#ffe9a8;font-weight:600}
+.label{font-size:13px;color:#5b7263;margin:8px 0 4px}
+.label.light{color:#d6f2df}
+.next-prayer{font-size:26px;font-weight:700}
+.countdown{font-size:34px;font-weight:800;letter-spacing:1px}
+.sehri-iftar{margin-top:12px}
+.row{display:flex;gap:8px;align-items:center}
+.between{justify-content:space-between}
+.center{text-align:center}
+.center-row,.center-chips{justify-content:center}
+.hidden{display:none!important}
+.btn{background:#0e7a45;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer}
+.btn.small{padding:6px 12px}
+.btn.wide{width:100%;margin:8px 0}
+input[type=search],select{width:100%;padding:11px;border:1px solid #c8d8cc;border-radius:10px;font-size:16px;margin:6px 0;background:#fff}
+.loc-name{font-size:18px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1px solid #0e7a45;background:#eaf6ee;color:#0b5d34;border-radius:999px;padding:7px 12px;cursor:pointer;font-size:14px}
+.chip.active{background:#0e7a45;color:#fff}
+.note{font-size:13px;color:#5b7263;line-height:1.6}
+.prayer-row{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px solid #e4eee6;font-size:17px}
+.prayer-row.next{background:#eaf6ee;border-radius:10px;padding:10px;font-weight:700}
+.prayer-row input{width:22px;height:22px;accent-color:#0e7a45}
+.ramadan-count{font-size:30px;font-weight:800;color:#0b5d34}
+.surah-row,.result-row{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #e4eee6;padding:12px 4px;font-size:16px;cursor:pointer}
+.ayah{border-bottom:1px solid #e4eee6;padding:14px 0}
+.ayah-num{display:inline-block;background:#0e7a45;color:#fff;border-radius:50%;width:28px;height:28px;line-height:28px;text-align:center;font-size:14px}
+.arabic{direction:rtl;text-align:right;font-size:26px;line-height:2;font-family:"Traditional Arabic","Noto Naskh Arabic",serif}
+.pronunciation{color:#0b5d34;font-size:17px;line-height:1.8;margin-top:6px}
+.meaning{color:#33473a;line-height:1.8;margin-top:4px}
+.bookmark-btn{background:none;border:0;font-size:20px;cursor:pointer}
+.dua,.hadith{border-bottom:1px solid #e4eee6;padding:14px 0}
+.dua h3{margin:0 0 6px;color:#0b5d34}
+.source{font-size:13px;color:#8a6d1f;margin-top:6px}
+.tasbih-word{font-size:26px;font-weight:700;color:#0b5d34;margin-top:10px}
+.tasbih-count{font-size:72px;font-weight:800;line-height:1.1}
+.tasbih-btn{width:170px;height:170px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#1aa35e,#0b5d34);color:#fff;font-size:20px;font-weight:700;cursor:pointer;margin:14px 0;box-shadow:0 8px 20px rgba(11,93,52,.35)}
+.tasbih-btn:active{transform:scale(.97)}
+.names-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.name-card{background:#eaf6ee;border-radius:12px;padding:12px;text-align:center}
+.name-card .arabic{font-size:24px;text-align:center}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #dbe7dd;display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+.bottom-nav button{flex:1;background:none;border:0;padding:8px 2px;font-size:20px;cursor:pointer;color:#5b7263}
+.bottom-nav button span{display:block;font-size:12px;margin-top:2px}
+.bottom-nav button.active{color:#0b5d34;font-weight:700}
+.error{color:#b3261e}
+
+.compass{position:relative;width:220px;height:220px;margin:14px auto;border-radius:50%;border:6px solid #0b5d34;background:radial-gradient(circle,#fff 55%,#eaf6ee);box-shadow:inset 0 0 0 4px #d9b64a}
+.compass-n{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-weight:800;color:#b3261e}
+#qibla-arrow{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;font-size:54px;color:#0b5d34;transform-origin:50% 50%;transition:transform .15s linear;padding-top:18px}
+.compass-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:34px}
+.creator-card{text-align:center;background:linear-gradient(160deg,#073d22,#0e7a45);color:#fff;border:3px solid #d9b64a}
+.creator-photo{width:130px;height:130px;border-radius:50%;object-fit:cover;border:4px solid #d9b64a}
+.creator-label{letter-spacing:2px;color:#ffe9a8;font-weight:700;margin-top:10px}
+.creator-name{font-size:28px;font-weight:800;margin:4px 0}
+.creator-place{font-size:17px;color:#d6f2df}
+.creator-card .note{color:#e8f6ec}
+.audio-box{background:#eaf6ee;border:1px solid #bcd8c3;border-radius:12px;padding:12px;margin:10px 0}
+.ayah-listen{background:#0e7a45;color:#fff;border:0;border-radius:999px;padding:5px 10px;cursor:pointer;margin-left:6px}
+.ayah.playing{background:#fff7d6;border-radius:10px;padding-left:8px;padding-right:8px}
