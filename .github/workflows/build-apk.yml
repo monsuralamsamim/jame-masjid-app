@@ -49,3 +49,53 @@ jobs:
         with:
           name: jame-masjid-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Build release APK (unsigned)
+        working-directory: android
+        run: ./gradlew assembleRelease
+      - name: Sign release APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "No signing secrets yet - skipping release signing. Debug APK is for own testing only, not for APKPure."
+            exit 0
+          fi
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
+          elif [ -f release.keystore.enc ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -in release.keystore.enc -out release.keystore -pass env:KEYSTORE_PASSWORD
+          else
+            echo "First release: creating your own keystore inside GitHub."
+            keytool -genkeypair -v \
+              -keystore release.keystore \
+              -storetype PKCS12 \
+              -storepass "$KEYSTORE_PASSWORD" \
+              -keypass "$KEY_PASSWORD" \
+              -alias "$KEY_ALIAS" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Monsur Alam Samim, O=Mainuddin Saudagar Bari Jame Masjid, C=BD"
+            openssl enc -aes-256-cbc -pbkdf2 -salt \
+              -in release.keystore -out release.keystore.enc \
+              -pass env:KEYSTORE_PASSWORD
+          fi
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          UNSIGNED=android/app/build/outputs/apk/release/app-release-unsigned.apk
+          "$BUILD_TOOLS/zipalign" -p -f 4 "$UNSIGNED" aligned.apk
+          "$BUILD_TOOLS/apksigner" sign --ks release.keystore --ks-pass env:KEYSTORE_PASSWORD --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASSWORD --out app-release.apk aligned.apk
+          "$BUILD_TOOLS/apksigner" verify --verbose app-release.apk
+          rm -f release.keystore aligned.apk
+      - name: Upload encrypted keystore backup (first release only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: keystore-backup-encrypted
+          path: release.keystore.enc
+          if-no-files-found: ignore
+      - name: Upload release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: jame-masjid-release-apk
+          path: app-release.apk
+          if-no-files-found: ignore
